@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { existsSync } from 'node:fs';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import Signature, { INTERVAL } from '../components/layout/Signature';
@@ -31,6 +31,7 @@ describe('content data', () => {
           : []),
         ...(project.screenshots ?? []).map((shot) => shot.src),
       ]),
+      ...skillGroups.flatMap((group) => group.tools.map((tool) => `images/skills/${tool.logo}.svg`)),
       'favicon.svg',
       'favicon-32.png',
       'apple-touch-icon.png',
@@ -151,13 +152,13 @@ describe('footer signature', () => {
     expect(new Set(commitMessages).size).toBeGreaterThanOrEqual(15);
   });
 
-  it('changes every two seconds, loops, and holds on hover', () => {
+  it('changes every 3.5 seconds, loops, and holds on hover', () => {
     vi.useFakeTimers();
     const { container } = render(<Signature />);
     const shown = () => container.querySelector('.signature__message').textContent;
     const wait = (steps) => act(() => vi.advanceTimersByTime(INTERVAL * steps));
 
-    expect(INTERVAL).toBe(2000);
+    expect(INTERVAL).toBe(3500);
     expect(shown()).toBe(commitMessages[0]);
     wait(1);
     expect(shown()).toBe(commitMessages[1]);
@@ -177,13 +178,20 @@ describe('pages', () => {
     expect(container.querySelectorAll('h1')).toHaveLength(1);
   });
 
-  it('filters the skill inventory', () => {
+  it('shows every skill group with its tools and working proof links', () => {
     render(<App route={{ page: 'home' }} />);
-    const filters = screen.getByRole('group', { name: 'Filter skills by category' });
-    fireEvent.click(within(filters).getByRole('button', { name: 'Databases' }));
     const section = document.getElementById('skills');
-    expect(section.querySelectorAll('.inventory__group')).toHaveLength(1);
-    expect(section.textContent).toContain('PostgreSQL');
+    expect(section.querySelectorAll('.skill')).toHaveLength(skillGroups.length);
+    skillGroups.forEach((group) => {
+      expect(section.textContent).toContain(group.title);
+      [...group.tools.map((tool) => tool.name), ...group.also].forEach((name) =>
+        expect(section.textContent).toContain(name),
+      );
+      group.proof.forEach((item) => {
+        if (item.project) expect(projects.map((p) => p.slug)).toContain(item.project);
+        else expect(navSections.map((s) => s.id)).toContain(item.section);
+      });
+    });
   });
 
   it.each(projects.map((p) => p.slug))('renders the %s case study', (slug) => {

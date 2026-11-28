@@ -3,7 +3,7 @@ import Header from '../components/layout/Header';
 import { ResumeLink } from '../components/ui/Links';
 import { experience } from '../data/experience';
 import { education, profile } from '../data/profile';
-import { resumeEducationCount, resumeSkills, resumeSummary } from '../data/resume';
+import { resumeSkills, resumeSummary } from '../data/resume';
 import { email, social } from '../data/social';
 
 export default function ResumePage() {
@@ -69,7 +69,7 @@ export default function ResumePage() {
 
           <section>
             <h2>Education</h2>
-            {education.slice(0, resumeEducationCount).map((item) => (
+            {education.map((item) => (
               <div key={item.school} className="sheet__entry">
                 <h3>{item.degree}</h3>
                 <p className="sheet__when">{item.school} · {item.place} · {item.period}</p>

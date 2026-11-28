@@ -14,15 +14,15 @@ export const profile = {
   resumeFile: 'resume.pdf',
   resumeDownloadName: 'Syed-Mahbubuz-Zaman-Resume.pdf',
   portrait: {
-    src: 'images/portrait-956.webp',
+    src: 'images/portrait-1200.webp',
     srcSet: [
       ['images/portrait-480.webp', 480],
-      ['images/portrait-720.webp', 720],
-      ['images/portrait-956.webp', 956],
+      ['images/portrait-800.webp', 800],
+      ['images/portrait-1200.webp', 1200],
     ],
-    width: 956,
-    height: 960,
-    alt: 'Syed Mahbubuz Zaman, wearing glasses and a striped polo shirt, seated in front of a block wall',
+    width: 1200,
+    height: 1600,
+    alt: 'Syed Mahbubuz Zaman in a dark jacket, smiling beside a turquoise mountain lake',
   },
   facts: [
     ['focus', 'backend · APIs · databases'],
@@ -75,20 +75,6 @@ export const education = [
     period: '2016 – 2021',
     url: 'https://www.bracu.ac.bd/',
   },
-  {
-    degree: 'Higher Secondary Certificate',
-    school: 'Notre Dame College',
-    place: 'Dhaka, Bangladesh',
-    period: '2015',
-    url: 'https://ndc.edu.bd/',
-  },
-  {
-    degree: 'Secondary School Certificate',
-    school: 'Milestone College',
-    place: 'Dhaka, Bangladesh',
-    period: '2013',
-    url: 'https://www.milestonecollege.com/',
-  },
 ];
 
 export const recognition = [
@@ -96,10 +82,5 @@ export const recognition = [
     year: '2019',
     title: 'First prize, project showcase',
     detail: 'International Conference on Energy and Power Engineering (ICEPE), for Smart Street Light.',
-  },
-  {
-    year: '2021',
-    title: 'IELTS 8.0 / 9',
-    detail: 'British Council English language proficiency test.',
   },
 ];
