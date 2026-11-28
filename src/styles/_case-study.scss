@@ -1,0 +1,174 @@
+@use 'breakpoints' as *;
+
+.case {
+  padding-top: var(--space-3);
+}
+
+.case__head {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+
+  .project__bar {
+    justify-self: stretch;
+    margin-top: var(--space-3);
+  }
+}
+
+.case__title {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 1rem + 6.5vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.case__summary {
+  max-width: 44rem;
+  font-size: var(--step-1);
+}
+
+.case__visual {
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+
+  .photo {
+    width: 100%;
+    max-height: 44rem;
+    object-fit: cover;
+  }
+
+  .diagram {
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+}
+
+.case__section .job__points {
+  margin-block: 0;
+}
+
+.flow {
+  counter-reset: step;
+  border-left: 1px solid var(--rule-strong);
+
+  li {
+    counter-increment: step;
+    position: relative;
+    display: grid;
+    padding: 0 0 var(--space-3) var(--space-4);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      left: -0.85rem;
+      top: 0;
+      display: grid;
+      place-items: center;
+      width: 1.7rem;
+      height: 1.7rem;
+      border: 1px solid var(--accent);
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+  }
+
+  span {
+    color: var(--muted);
+  }
+}
+
+// The step number overhangs the rule.
+.case__section .flow {
+  margin-left: 0.85rem;
+}
+
+.results {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+
+  @include md {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  > div {
+    padding-top: var(--space-1);
+    border-top: 2px solid var(--rule-strong);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1.15;
+  }
+
+  dd {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}
+
+.shot {
+  // Plot exports have white backgrounds, so keep them on a white mount.
+  img {
+    width: 100%;
+    max-width: 36rem;
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+
+  figcaption {
+    margin-top: var(--space-1);
+  }
+}
+
+.pager {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-5);
+
+  @include md {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  a {
+    display: grid;
+    gap: 0.25rem;
+    padding: var(--space-3);
+    border: 1px solid var(--rule);
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+
+    &[rel='next'] {
+      text-align: right;
+    }
+  }
+}
+
+.pager__title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+
+.not-found {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-3);
+  min-height: 60vh;
+
+  h1 {
+    max-width: 14ch;
+    font-size: var(--step-3);
+  }
+}

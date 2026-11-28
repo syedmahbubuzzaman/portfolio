@@ -1,0 +1,73 @@
+@mixin light {
+  --paper: #f4f1ea;
+  --surface: #ebe6dc;
+  --band: #e9e3d6;
+  --ink: #17181a;
+  --ink-soft: #3f3e3a;
+  --muted: #57544d;
+  --rule: #d3cdbf;
+  --rule-strong: #17181a;
+  --accent: #ac360c;
+  --accent-ink: #fffaf3;
+  --photo-filter: brightness(1);
+  color-scheme: light;
+}
+
+@mixin dark {
+  --paper: #111214;
+  --surface: #191b1e;
+  --band: #1a1c20;
+  --ink: #ece8df;
+  --ink-soft: #cdc9c0;
+  --muted: #9f9c94;
+  --rule: #2e3034;
+  --rule-strong: #6d6b66;
+  --accent: #ff7a4d;
+  --accent-ink: #17100d;
+  --photo-filter: brightness(0.9);
+  color-scheme: dark;
+}
+
+:root {
+  @include light;
+
+  // The hero fact panel stays dark in both themes.
+  --panel: #0c0d0f;
+  --panel-ink: #e6e2d8;
+  --panel-muted: #98958d;
+  --panel-rule: #33363b;
+  --panel-accent: #ff8a62;
+
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.55rem, 1.3rem + 1.1vw, 2.25rem);
+  --step-3: clamp(2.1rem, 1.5rem + 2.6vw, 3.75rem);
+  --step-4: clamp(3.4rem, 0.4rem + 13.2vw, 10.75rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --shell: 88rem;
+  --rail: 16rem;
+  --header-height: 4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark;
+}

@@ -1,0 +1,21 @@
+// Footer lines, shown one at a time. Keep them short enough for a phone.
+export const commitMessages = [
+  'still learning',
+  'fix: one more edge case',
+  'feat: add curiosity',
+  'refactor: simplify everything',
+  'perf: found the slow part',
+  'fix: it works on my machine too',
+  'docs: explain it to future me',
+  'test: trust, then verify',
+  'chore: refill the coffee',
+  'fix: off by one, again',
+  'feat: ship something useful',
+  'perf: add the missing index',
+  'refactor: rename it properly',
+  'fix: read the error message',
+  'chore: take a walk, then debug',
+  'feat: say yes to hard problems',
+  'docs: leave a trail in the logs',
+  'revert: bad idea, good lesson',
+];

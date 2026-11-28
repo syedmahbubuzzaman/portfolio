@@ -1,0 +1,257 @@
+@use 'breakpoints' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-height: calc(var(--header-height) - 1px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.brand__mark {
+  padding: 0.2rem 0.45rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.brand__name {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  white-space: nowrap;
+
+  @media (min-width: 30rem) and (max-width: 67.99rem), (min-width: 86rem) {
+    display: inline;
+  }
+}
+
+.header__actions {
+  display: flex;
+  gap: 0.35rem;
+  order: 1;
+}
+
+.menu-button {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.75rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+
+  @include lg {
+    display: none;
+  }
+}
+
+.menu-button__glyph {
+  width: 1rem;
+  height: 0.5rem;
+  border-block: 1.5px solid currentColor;
+
+  .header--open & {
+    height: 0;
+    border-bottom-width: 0;
+  }
+}
+
+.header__menu {
+  order: 3;
+  width: 100%;
+}
+
+// Mobile: with scripts the menu is a full-height sheet; without them it is a
+// plain wrapped list under the brand.
+@media (max-width: 67.99rem) {
+  html.js .header__menu {
+    display: none;
+  }
+
+  html.js .header--open .header__menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    overflow-y: auto;
+    padding: var(--space-2) var(--gutter) var(--space-4);
+    background: var(--paper);
+  }
+
+  html.js .header--open .nav__link {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+  }
+
+  html:not(.js) .header {
+    position: static;
+  }
+
+  html:not(.js) .nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-2);
+  }
+}
+
+.nav__link {
+  text-decoration: none;
+
+  &[aria-current] {
+    color: var(--accent);
+  }
+}
+
+.nav__number {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.header__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+@include lg {
+  .header__bar {
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+  }
+
+  .header__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    order: 0;
+    width: auto;
+  }
+
+  .nav {
+    display: flex;
+    gap: 1.35rem;
+  }
+
+  .nav__link {
+    position: relative;
+    display: block;
+    padding-block: 1.2rem;
+    font-size: 0.9rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s;
+    }
+
+    &:hover::after,
+    &[aria-current]::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .nav__number {
+    display: none;
+  }
+
+  .header__tools {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--rule);
+  }
+
+  .tool-link {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .tool-link--resume {
+    padding-inline: 0.75rem;
+    border: 1px solid var(--rule-strong);
+    min-height: 2.25rem;
+    align-self: center;
+  }
+}
+
+// GitHub and LinkedIn also appear in the hero and footer; drop them first when
+// the desktop bar is tight.
+@media (min-width: 68rem) and (max-width: 77.99rem) {
+  .header__tools .tool-link:not(.tool-link--resume) {
+    display: none;
+  }
+}
+
+.theme-toggle__sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    .theme-toggle__sun {
+      display: block;
+    }
+
+    .theme-toggle__moon {
+      display: none;
+    }
+  }
+}
+
+:root[data-theme='dark'] {
+  .theme-toggle__sun {
+    display: block;
+  }
+
+  .theme-toggle__moon {
+    display: none;
+  }
+}
