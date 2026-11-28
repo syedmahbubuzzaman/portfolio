@@ -19,11 +19,20 @@ export default function Hero() {
 
         <h1 id="hero-title" className="hero__title">
           <span className="hero__line">{profile.givenNames}</span>{' '}
-          <span className="hero__line hero__line--family">
-            {profile.familyName}
-            <span className="hero__cursor" aria-hidden="true" />
-          </span>
+          <span className="hero__line hero__line--family">{profile.familyName}</span>
         </h1>
+
+        <figure className="hero__photo" style={{ '--ratio': portrait.width / portrait.height }}>
+          <img
+            src={url(portrait.src)}
+            srcSet={srcSet(portrait.srcSet)}
+            sizes="(min-width: 68rem) 34rem, 90vw"
+            width={portrait.width}
+            height={portrait.height}
+            alt={portrait.alt}
+            fetchPriority="high"
+          />
+        </figure>
 
         <div className="hero__intro">
           <p className="hero__headline">{profile.headline}</p>
@@ -42,32 +51,21 @@ export default function Hero() {
             ))}
           </ul>
         </div>
-
-        <aside className="identity" aria-label="Profile summary">
-          <figure className="identity__figure">
-            <img
-              src={url(portrait.src)}
-              srcSet={srcSet(portrait.srcSet)}
-              sizes="(min-width: 68rem) 26rem, (min-width: 44rem) 18rem, 90vw"
-              width={portrait.width}
-              height={portrait.height}
-              alt={portrait.alt}
-              fetchPriority="high"
-            />
-          </figure>
-          <div className="identity__panel">
-            <p className="identity__heading">At a glance</p>
-            <dl className="identity__facts">
-              {facts.map(([key, value]) => (
-                <div key={key}>
-                  <dt>{key}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </aside>
       </div>
+
+      <aside className="facts" aria-label="Profile summary">
+        <div className="shell">
+          <p className="facts__heading">At a glance</p>
+          <dl className="facts__list">
+            {facts.map(([key, value]) => (
+              <div key={key}>
+                <dt>{key}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </aside>
     </section>
   );
 }

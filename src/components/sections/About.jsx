@@ -4,11 +4,10 @@ import { ExternalLink } from '../ui/Links';
 import Section from '../ui/Section';
 import TagList from '../ui/TagList';
 
-const [masters, bachelors, ...schools] = education;
-const [award, ...credentials] = recognition;
+const [award] = recognition;
 
 const highlights = [
-  ...[masters, bachelors].map((item) => ({
+  ...education.map((item) => ({
     icon: 'cap',
     when: item.period,
     title: item.degree,
@@ -54,14 +53,6 @@ export default function About() {
               )}
             </p>
           </li>
-        ))}
-      </ul>
-      <ul className="about__also meta" data-reveal>
-        {credentials.map((item) => (
-          <li key={item.title}>{item.title} ({item.year})</li>
-        ))}
-        {schools.map((item) => (
-          <li key={item.school}>{item.degree}, {item.school} ({item.period})</li>
         ))}
       </ul>
 

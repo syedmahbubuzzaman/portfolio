@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { commitMessages } from '../../data/signature';
 
-export const INTERVAL = 2000;
+export const INTERVAL = 3500;
 
 /**
  * Rotates through commit messages. It holds still while hovered, and for

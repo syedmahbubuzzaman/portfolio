@@ -11,6 +11,3 @@ export const resumeSkills = [
   ['DevOps & Tools', 'Git, GitLab, CI/CD, Docker, Azure'],
   ['Frontend', 'React, Angular, Razor Pages, HTML, CSS'],
 ];
-
-/** How many entries of data/profile.js `education` appear on the resume. */
-export const resumeEducationCount = 2;
