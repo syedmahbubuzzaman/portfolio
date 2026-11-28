@@ -10,7 +10,7 @@
   grid-template-areas:
     'eyebrow'
     'title'
-    'photo'
+    'identity'
     'intro';
   padding-bottom: var(--space-4);
 
@@ -20,8 +20,8 @@
     grid-template-rows: auto 1fr 1fr;
     grid-template-areas:
       'eyebrow eyebrow'
-      'title photo'
-      'intro photo';
+      'title identity'
+      'intro identity';
     min-height: calc(100vh - var(--header-height) - var(--space-3));
     min-height: calc(100svh - var(--header-height) - var(--space-3));
     padding-bottom: var(--space-3);
@@ -67,34 +67,64 @@
   color: var(--accent);
 }
 
-// The whole picture is always shown: the width follows from the height that
-// fits on screen and the picture's own ratio, so nothing is cropped.
-.hero__photo {
-  grid-area: photo;
+// Portrait with the fact panel attached underneath. The whole picture is always
+// shown: the card's width follows from the height left for the picture and its
+// own ratio, so nothing is cropped.
+.identity {
+  grid-area: identity;
   justify-self: center;
   align-self: center;
   width: min(100%, calc(70vh * var(--ratio)));
-  padding: 0.5rem;
   border: 1px solid var(--rule-strong);
-  background: var(--surface);
 
   @include lg {
+    --panel-space: 22.25rem; // Header, eyebrow, panel and padding.
     justify-self: end;
     width: clamp(
-      18rem,
-      calc((100vh - var(--header-height) - 8rem) * var(--ratio)),
-      min(44vw, 34rem)
+      var(--card-min, 21rem),
+      calc((100vh - var(--panel-space)) * var(--ratio)),
+      min(44vw, 32rem)
     );
     width: clamp(
-      18rem,
-      calc((100svh - var(--header-height) - 8rem) * var(--ratio)),
-      min(44vw, 34rem)
+      var(--card-min, 21rem),
+      calc((100svh - var(--panel-space)) * var(--ratio)),
+      min(44vw, 32rem)
     );
   }
+}
 
-  img {
-    width: 100%;
-    filter: var(--photo-filter);
+.identity__figure img {
+  width: 100%;
+  filter: var(--photo-filter);
+}
+
+.identity__panel {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem var(--space-2) 0.6rem;
+  background: var(--panel);
+  color: var(--panel-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.identity__heading {
+  color: var(--panel-accent);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.identity__facts div {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  gap: var(--space-2);
+  padding-block: 0.15rem;
+  border-top: 1px dashed var(--panel-rule);
+
+  dt {
+    color: var(--panel-muted);
   }
 }
 
@@ -149,45 +179,21 @@
   .hero__headline {
     font-size: var(--step-0);
   }
-}
 
-// ---- At a glance band -----------------------------------------------------
-
-.facts {
-  padding-block: var(--space-3);
-  background: var(--panel);
-  color: var(--panel-ink);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-
-.facts__heading {
-  margin-bottom: var(--space-2);
-  color: var(--panel-accent);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.facts__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2) var(--space-3);
-
-  @include md {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  // Less height to spare.
+  .identity {
+    --panel-space: 20rem;
+    --card-min: 18rem;
   }
 
-  @include lg {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .identity__panel {
+    gap: 0.2rem;
+    padding-block: 0.5rem 0.35rem;
+    font-size: 0.66rem;
+    line-height: 1.25;
   }
 
-  div {
-    padding-top: 0.5rem;
-    border-top: 1px dashed var(--panel-rule);
-  }
-
-  dt {
-    color: var(--panel-muted);
+  .identity__facts div {
+    padding-block: 0.08rem;
   }
 }

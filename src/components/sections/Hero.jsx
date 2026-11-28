@@ -22,17 +22,30 @@ export default function Hero() {
           <span className="hero__line hero__line--family">{profile.familyName}</span>
         </h1>
 
-        <figure className="hero__photo" style={{ '--ratio': portrait.width / portrait.height }}>
-          <img
-            src={url(portrait.src)}
-            srcSet={srcSet(portrait.srcSet)}
-            sizes="(min-width: 68rem) 34rem, 90vw"
-            width={portrait.width}
-            height={portrait.height}
-            alt={portrait.alt}
-            fetchPriority="high"
-          />
-        </figure>
+        <div className="identity" style={{ '--ratio': portrait.width / portrait.height }}>
+          <figure className="identity__figure">
+            <img
+              src={url(portrait.src)}
+              srcSet={srcSet(portrait.srcSet)}
+              sizes="(min-width: 68rem) 32rem, 90vw"
+              width={portrait.width}
+              height={portrait.height}
+              alt={portrait.alt}
+              fetchPriority="high"
+            />
+          </figure>
+          <aside className="identity__panel" aria-label="Profile summary">
+            <p className="identity__heading">At a glance</p>
+            <dl className="identity__facts">
+              {facts.map(([key, value]) => (
+                <div key={key}>
+                  <dt>{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
 
         <div className="hero__intro">
           <p className="hero__headline">{profile.headline}</p>
@@ -52,20 +65,6 @@ export default function Hero() {
           </ul>
         </div>
       </div>
-
-      <aside className="facts" aria-label="Profile summary">
-        <div className="shell">
-          <p className="facts__heading">At a glance</p>
-          <dl className="facts__list">
-            {facts.map(([key, value]) => (
-              <div key={key}>
-                <dt>{key}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </aside>
     </section>
   );
 }

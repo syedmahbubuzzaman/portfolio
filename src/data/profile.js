@@ -21,7 +21,7 @@ export const profile = {
       ['images/portrait-1200.webp', 1200],
     ],
     width: 1200,
-    height: 1600,
+    height: 1392,
     alt: 'Syed Mahbubuz Zaman in a dark jacket, smiling beside a turquoise mountain lake',
   },
   facts: [
