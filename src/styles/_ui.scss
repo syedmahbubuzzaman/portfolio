@@ -1,0 +1,163 @@
+@use 'breakpoints' as *;
+
+.icon {
+  flex: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) 0.75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+
+  &:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .icon {
+    transition: transform 0.2s;
+  }
+
+  &:hover .icon {
+    transform: translateX(3px);
+  }
+
+  &[download]:hover .icon {
+    transform: translateY(2px);
+  }
+}
+
+.button--solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: transparent;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+
+  .icon {
+    transition: transform 0.2s;
+  }
+
+  &:hover .icon {
+    transform: translateX(3px);
+  }
+}
+
+.arrow-link--quiet {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.arrow-link--back .icon,
+.arrow-link--back:hover .icon {
+  transform: rotate(180deg);
+}
+
+.quiet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  li {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+}
+
+// ---- Ledger: the shared two-column grid -----------------------------------
+
+.ledger {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--rule);
+
+  @include lg {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+h2.ledger__rail,
+h3.ledger__rail {
+  font-family: var(--font-mono);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+
+.ledger__rail {
+  min-width: 0;
+}
+
+.ledger__body {
+  min-width: 0;
+}
+
+.prose {
+  max-width: 44rem;
+
+  > * + * {
+    margin-top: var(--space-2);
+  }
+}
+
+.inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+
+  li:not(:last-child)::after {
+    content: '/';
+    margin-inline: 0.75rem;
+    color: var(--accent);
+  }
+}

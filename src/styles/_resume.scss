@@ -1,0 +1,168 @@
+@use 'breakpoints' as *;
+
+.resume {
+  padding: var(--space-4) var(--gutter) var(--space-5);
+}
+
+.resume__actions,
+.sheet {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: var(--space-3);
+}
+
+.sheet {
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+
+  @include md {
+    padding: var(--space-5);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+  }
+
+  h2 {
+    margin-bottom: var(--space-2);
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: 1em;
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  section {
+    margin-top: var(--space-4);
+  }
+
+  ul:not(.sheet__contact) {
+    margin-top: 0.4rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  overflow-wrap: anywhere;
+}
+
+.sheet__role {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sheet__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-3);
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+}
+
+.sheet__skills div {
+  dt,
+  dd {
+    display: inline;
+  }
+
+  dt {
+    font-weight: 650;
+  }
+}
+
+.sheet__entry + .sheet__entry {
+  margin-top: var(--space-3);
+}
+
+.sheet__when {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 14mm 16mm;
+  }
+
+  :root,
+  :root[data-theme] {
+    --paper: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --ink-soft: #222;
+    --muted: #444;
+    --rule: #bbb;
+    --rule-strong: #000;
+    --accent: #8f2c08;
+  }
+
+  .header,
+  .footer,
+  .skip-link,
+  .resume__actions {
+    display: none !important;
+  }
+
+  .resume {
+    padding: 0;
+  }
+
+  .sheet {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    font-size: 9.6pt;
+    line-height: 1.38;
+
+    h1 {
+      font-size: 22pt;
+    }
+
+    h2 {
+      font-size: 8.5pt;
+      margin-bottom: 5pt;
+      break-after: avoid;
+    }
+
+    section {
+      margin-top: 10pt;
+    }
+
+    a {
+      text-decoration: none;
+      color: #000;
+    }
+  }
+
+  .sheet__contact {
+    margin-top: 4pt;
+    font-size: 9pt;
+  }
+
+  .sheet__when {
+    font-size: 8.8pt;
+  }
+
+  .sheet__entry {
+    break-inside: avoid;
+  }
+
+  .sheet__entry + .sheet__entry {
+    margin-top: 8pt;
+  }
+}
